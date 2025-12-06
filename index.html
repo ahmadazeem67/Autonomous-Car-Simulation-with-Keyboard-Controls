@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Autonomous Car Simulation — Fixed</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="container">
+    <div id="left">
+      <canvas id="carCanvas"></canvas>
+    </div>
+    <div id="right">
+      <h2>Autonomous Car — Sensors + NN + GA (Fixed)</h2>
+      <div class="row">
+        <button id="btnStart">Start</button>
+        <button id="btnPause" disabled>Pause</button>
+        <button id="btnNextGen">Next Generation</button>
+      </div>
+
+      <div class="row">
+        <label>Population: <span id="popVal">50</span></label>
+        <input id="popRange" type="range" min="10" max="200" step="1" value="50">
+      </div>
+
+      <div class="row">
+        <label>Mutation Rate: <span id="mutVal">0.1</span></label>
+        <input id="mutRange" type="range" min="0" max="0.5" step="0.01" value="0.1">
+      </div>
+
+      <div class="row">
+        <button id="save">Save Best</button>
+        <button id="load">Load Best</button>
+        <button id="resetSaved">Clear Saved</button>
+      </div>
+
+      <div class="row">
+        <label>Simulation Speed (frames per tick)</label>
+        <input id="simSpeed" type="range" min="1" max="8" step="1" value="1">
+      </div>
+
+      <div class="row">
+        <button id="addPlayer">Add Player Car</button>
+        <button id="removePlayer">Remove Player Car</button>
+      </div>
+
+      <div class="row stat">
+        <div>Generation: <span id="generation">0</span></div>
+        <div>Alive / Population: <span id="alive">0</span> / <span id="pop">0</span></div>
+        <div>Best Distance: <span id="bestDist">0</span></div>
+        <div>Player Score: <span id="playerScore">0</span></div>
+      </div>
+
+      <div class="controls-info">
+        <strong>🎮 Player Controls:</strong><br>
+        <span class="key">W</span>/<span class="key">↑</span> = Accelerate<br>
+        <span class="key">S</span>/<span class="key">↓</span> = Brake/Reverse<br>
+        <span class="key">A</span>/<span class="key">←</span> = Steer Left<br>
+        <span class="key">D</span>/<span class="key">→</span> = Steer Right<br>
+        <small>Press "Add Player Car" to enable</small>
+      </div>
+
+      <h2>How it works</h2>
+      <pre>
+Run the sim and observe the highlighted "best" car. Yellow rays are sensors. NN produces steering/throttle; GA evolves brains across generations.
+      </pre>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
